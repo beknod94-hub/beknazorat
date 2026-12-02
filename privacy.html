@@ -25,7 +25,7 @@
 <body>
 <div class="wrap">
   <h1>BekNazorat — Maxfiylik siyosati</h1>
-  <p class="sub">Oxirgi yangilanish: 2026-yil 27-oktabr</p>
+  <p class="sub">Oxirgi yangilanish: 2026-yil 2-dekabr</p>
 
   <div class="card">
     <strong>Qisqacha.</strong> BekNazorat — ota-onalarga farzandining xavfsizligini kuzatishda yordam beradigan
@@ -41,8 +41,11 @@
   <h2>2. Biz qanday ma'lumot yig'amiz</h2>
   <h3>Ota-ona hisobidan:</h3>
   <ul>
-    <li>Email manzili (hisobga kirish va 6 xonali kod bilan tasdiqlash uchun)</li>
+    <li>Email manzili (hisobga kirish va tasdiqlash kodi uchun)</li>
     <li>Ism (ixtiyoriy, profil uchun)</li>
+    <li>Telegram bot ulansa — Telegram chat identifikatori (xabarlar yuborish uchun)</li>
+    <li>Bildirishnoma uchun qurilma tokeni (push xabarlar yetib borishi uchun)</li>
+    <li>Maktab yoki o'quv markaz hamkorlik arizasi bo'lsa — tashkilot nomi, aloqa uchun ism va telefon, o'quvchilar soni, viloyat va izoh. Shartnoma bo'lsa — shartnoma raqami, sanasi, narxi va obuna muddati (faqat admin ko'radi)</li>
   </ul>
   <h3>Farzand qurilmasidan (ota-ona ulagandan keyin):</h3>
   <ul>
@@ -51,16 +54,28 @@
     <li><strong>O'rnatilgan ilovalar ro'yxati</strong> — ota-ona cheklashni belgilashi uchun</li>
     <li><strong>Qurilma holati</strong> — batareya darajasi, internet holati, ruxsatlar holati, ilova versiyasi</li>
     <li><strong>SOS signali</strong> — farzand tugmani bosganda joylashuvi bilan</li>
+    <li><strong>Sayt filtri (ixtiyoriy, ota-ona yoqsa)</strong> — bola brauzeridagi joriy sayt manzili (URL) <strong>faqat qurilmaning o'zida</strong> bloklash ro'yxati bilan solishtiriladi. Ko'rilgan saytlar tarixi ota-onaga <strong>YUBORILMAYDI</strong> — faqat xavfli/kattalar saytlari to'siladi.</li>
+    <li><strong>Vazifa va mukofotlar (ixtiyoriy)</strong> — ota-ona bergan vazifalar, yig'ilgan ballar va mukofot so'rovlari</li>
+    <li><strong>"Yetib keldim" holatlari</strong> — farzand "uydaman", "maktabdaman", "do'stimnikidaman" yoki "boshqa joy" deb yuborgan belgi (qo'shimcha matn ixtiyoriy)</li>
+    <li><strong>"Vaqt so'rash" so'rovlari</strong> — farzand qo'shimcha vaqt so'raganda so'ralgan daqiqalar va ota-onaning javobi</li>
+    <li><strong>Farzand rasmi (ixtiyoriy)</strong> — ota-ona galereyadan bola avatarini qo'shsa, u himoyalangan saqlovda saqlanadi (faqat o'z oilasi ko'radi)</li>
   </ul>
   <div class="card muted">Biz <strong>kamera, mikrofon, ekran tasviri, SMS matni, qo'ng'iroqlar yoki
-  shaxsiy yozishmalarni YIG'MAYMIZ</strong>. Ilova bunday ma'lumotlarga kira olmaydi.</div>
+  shaxsiy yozishmalarni YIG'MAYMIZ</strong>. Ilova bunday ma'lumotlarga kira olmaydi. Sayt filtri faqat
+  bloklash uchun ishlaydi va brauzer tarixini yig'maydi.</div>
 
   <h2>3. Ma'lumotdan qanday foydalanamiz</h2>
   <ul>
     <li>Farzandning joylashuvini va qurilma holatini ota-onaga ko'rsatish</li>
     <li>Xavfsiz hududga kirish/chiqishda va SOS bosilganda ota-onani ogohlantirish</li>
     <li>Ota-ona belgilagan ilova cheklovlari va vaqt jadvallarini qo'llash</li>
-    <li>Ekran vaqti statistikasi va haftalik hisobotlarni shakllantirish</li>
+    <li>Ekran vaqti statistikasi, haftalik va oylik hisobotlarni shakllantirish</li>
+    <li>Vazifa-mukofot tizimini yuritish (ballar, mukofotlar)</li>
+    <li>Sayt filtri yoqilgan bo'lsa — xavfli saytlarni bloklash</li>
+    <li>Qoidaga asoslangan xavfsizlik ogohlantirishlari (masalan uzoq aloqasizlik, tungi faollik) — barchasi mavjud ma'lumotdan, qurilma tashqarisiga chiqmaydi</li>
+    <li>Yo'l tarixini oxirgi 7 kun ichida kun bo'yicha ko'rsatish</li>
+    <li>Haftalik hisobot (farzandning faolligi va oxirgi aloqa vaqti) ota-onaga Telegram yoki bildirishnoma orqali yuborish</li>
+    <li>Hamkorlik arizalarini ko'rib chiqish va shartnoma yuritish (faqat tashkilot bilan bog'lanish uchun)</li>
   </ul>
   <p>Biz bu ma'lumotlardan <strong>reklama uchun foydalanmaymiz</strong> va uchinchi tomonlarga sotmaymiz.</p>
 
@@ -69,8 +84,9 @@
     <li><strong>Faqat farzandning o'z ota-onasi</strong> (ilovaga kirgan hisob) ma'lumotni ko'radi.</li>
     <li>Ma'lumotlar bazasida qat'iy himoya (Row Level Security) qo'llangan — har bir oila faqat o'z ma'lumotini ko'radi.</li>
     <li>Texnik xizmat ko'rsatuvchilar: <strong>Supabase</strong> (ma'lumotlar bazasi), <strong>Resend</strong>
-      (email tasdiqlash kodlari) va <strong>Google Firebase</strong> (bildirishnomalar). Ular ma'lumotni
-      faqat xizmatni ishlatish uchun qayta ishlaydi.</li>
+      (email tasdiqlash kodlari), <strong>Google Firebase</strong> va <strong>Expo</strong> (bildirishnomalar),
+      <strong>Telegram</strong> (ulangan bot orqali xabarlar). Ular ma'lumotni faqat xizmatni ishlatish uchun
+      qayta ishlaydi.</li>
     <li>Qonun talab qilgan hollardan tashqari, hech kimga oshkor qilinmaydi.</li>
   </ul>
 
@@ -82,7 +98,8 @@
 
   <h2>6. Ma'lumot saqlash va o'chirish</h2>
   <ul>
-    <li>Ma'lumotlar xizmat ishlashi uchun zarur muddat davomida saqlanadi.</li>
+    <li>Ma'lumotlar xizmat ishlashi uchun zarur muddat davomida saqlanadi. Joylashuv tarixi hozircha avtomatik o'chirilmaydi — u hisob o'chirilguncha saqlanadi, ota-ona uni istalgan vaqtda o'chirishni so'rashi mumkin.</li>
+    <li>Hamkorlik arizalari va shartnomalar ma'lumoti shartnoma muddati tugaganidan keyin ham buxgalteriya va huquqiy talablar uchun saqlanishi mumkin.</li>
     <li>Ota-ona farzand qurilmasini hisobdan uzishi — kuzatuvni to'xtatadi.</li>
     <li>Ota-ona ilova ichidan <strong>hisobni butunlay o'chirishi</strong> mumkin — barcha bog'liq ma'lumotlar o'chadi.</li>
   </ul>
@@ -95,8 +112,9 @@
   <ul>
     <li><strong>Joylashuv (fon rejimida)</strong> — farzand telefonida ilova yopiq bo'lsa ham joylashuvni ota-onaga yuborish uchun</li>
     <li><strong>Foydalanish statistikasi</strong> — ekran vaqtini hisoblash uchun</li>
-    <li><strong>Maxsus imkoniyatlar (Accessibility)</strong> — ota-ona cheklagan ilovalarni ochilganda yopish uchun</li>
-    <li><strong>Bildirishnomalar</strong> — SOS va muhim ogohlantirishlar uchun</li>
+    <li><strong>Maxsus imkoniyatlar (Accessibility)</strong> — ota-ona cheklagan ilovalarni ochilganda yopish uchun; sayt filtri yoqilsa, brauzerdagi joriy manzilni bloklash ro'yxati bilan solishtirish uchun (tarix saqlanmaydi/yuborilmaydi)</li>
+    <li><strong>Galereya (ixtiyoriy)</strong> — ota-ona farzand avatariga rasm tanlasa</li>
+    <li><strong>Bildirishnomalar</strong> — SOS, "Yetib keldim", "Vaqt so'rash", batareya va muhim ogohlantirishlar uchun</li>
     <li><strong>Fon xizmati / batareya cheklovidan ozod</strong> — SOS signali telefon qulf bo'lganda ham darhol kelishi uchun</li>
   </ul>
 
